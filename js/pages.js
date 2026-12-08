@@ -310,9 +310,14 @@ export function renderLevel2Page(slug, state, tr) {
                     </div>
                     <div class="l2-demo-foot">
                       <strong>${tr.gallery.layouts[lay]}</strong>
-                      <button class="btn btn-ghost" data-open-custom-layout="${lay}" type="button" style="padding:6px 10px; font-size:12px;">
-                        ${isZh ? '在编辑器中试用 →' : 'Try in Editor →'}
-                      </button>
+                      <div class="l2-demo-actions">
+                        <a href="#/page/logo-maker/${lay}" class="l2-l3-link" data-l3-page="logo-maker/${lay}">
+                          ${isZh ? '版式解析 →' : 'Deep Dive →'}
+                        </a>
+                        <button class="btn btn-ghost" data-open-custom-layout="${lay}" type="button" style="padding:6px 10px; font-size:12px;">
+                          ${isZh ? '试用' : 'Try'}
+                        </button>
+                      </div>
                     </div>
                   </div>`;
               }).join('')}
@@ -654,10 +659,18 @@ export function renderLevel2Page(slug, state, tr) {
               ${filtered
                 .map(
                   (logo) => `
-                <div class="logo-card" data-open-any-insp="${logo.id}">
-                  ${renderLogoSVG(logo)}
-                  <div class="logo-card-overlay">
-                    <span class="logo-card-cta">${tr.inspiration.customize}</span>
+                <div class="l2-demo-card">
+                  <div class="logo-card l2-idea-stage" data-open-any-insp="${logo.id}">
+                    ${renderLogoSVG(logo)}
+                    <div class="logo-card-overlay">
+                      <span class="logo-card-cta">${tr.inspiration.customize}</span>
+                    </div>
+                  </div>
+                  <div class="l2-demo-foot">
+                    <strong class="l2-idea-name">${logo.companyName}</strong>
+                    <a href="#/page/logo-ideas/${logo.id}" class="l2-l3-link" data-l3-page="logo-ideas/${logo.id}">
+                      ${isZh ? '案例解析 →' : 'Case Study →'}
+                    </a>
                   </div>
                 </div>`
                 )
@@ -705,9 +718,14 @@ export function renderLevel2Page(slug, state, tr) {
                       <div style="font-size:12px; color:var(--ink-muted); margin-bottom:16px;">
                         <strong>${isZh ? '适用行业：' : 'Best for: '}</strong>${isZh ? meta.fitZh : meta.fitEn}
                       </div>
-                      <button class="btn btn-secondary" data-try-palette="${pal.id}" type="button" style="width:100%;">
-                        ${isZh ? '在编辑器中使用此配色 →' : 'Try this palette in Editor →'}
-                      </button>
+                      <div class="l2-card-actions">
+                        <a href="#/page/color-palettes/${pal.id}" class="btn btn-primary" data-l3-page="color-palettes/${pal.id}">
+                          ${isZh ? '配色深度解析 →' : 'Palette Deep-Dive →'}
+                        </a>
+                        <button class="btn btn-secondary" data-try-palette="${pal.id}" type="button">
+                          ${isZh ? '在编辑器试用' : 'Try in Editor'}
+                        </button>
+                      </div>
                     </div>`;
                 })
                 .join('')}
@@ -758,9 +776,14 @@ export function renderLevel2Page(slug, state, tr) {
                     </div>
                     <p style="margin:0 0 8px; font-size:14px; color:var(--ink-secondary);">${isZh ? meta.vibeZh : meta.vibeEn}</p>
                     <div style="font-size:12px; color:var(--ink-muted); margin-bottom:16px;">${isZh ? meta.pairZh : meta.pairEn}</div>
-                    <button class="btn btn-secondary" data-try-font="${f.id}" type="button" style="width:100%;">
-                      ${isZh ? '使用此字体设计 Logo →' : 'Use this font in Editor →'}
-                    </button>
+                    <div class="l2-card-actions">
+                      <a href="#/page/font-pairings/${f.id}" class="btn btn-primary" data-l3-page="font-pairings/${f.id}">
+                        ${isZh ? '字体样本解析 →' : 'Specimen Deep-Dive →'}
+                      </a>
+                      <button class="btn btn-secondary" data-try-font="${f.id}" type="button">
+                        ${isZh ? '使用此字体' : 'Use in Editor'}
+                      </button>
+                    </div>
                   </div>`;
               }).join('')}
             </div>
@@ -845,9 +868,14 @@ export function renderLevel2Page(slug, state, tr) {
                   </div>
                   <h3 style="margin:0; font-size:19px;">${isZh ? g.titleZh : g.titleEn}</h3>
                   <p style="margin:0; font-size:14px; color:var(--ink-secondary); flex:1;">${isZh ? g.tipsZh : g.tipsEn}</p>
-                  <button class="btn btn-primary" data-start-industry="${g.id}" type="button" style="width:100%;">
-                    ${isZh ? '按此行业制作 Logo →' : 'Start Wizard for this Industry →'}
-                  </button>
+                  <div class="l2-card-actions">
+                    <a href="#/page/industry-guides/${g.id}" class="btn btn-primary" data-l3-page="industry-guides/${g.id}">
+                      ${isZh ? '查看完整手册 →' : 'Full Playbook →'}
+                    </a>
+                    <button class="btn btn-secondary" data-start-industry="${g.id}" type="button">
+                      ${isZh ? '制作 Logo' : 'Start Wizard'}
+                    </button>
+                  </div>
                 </div>`
                 )
                 .join('')}

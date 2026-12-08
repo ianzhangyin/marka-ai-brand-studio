@@ -12,13 +12,15 @@ import {
 } from './logoEngine.js';
 import { renderBrandKitHTML } from './brandKit.js';
 import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js';
+import { renderLevel3Page } from './level3Pages.js';
 
 const STORAGE_LANG_KEY = 'marka_lang';
 
 const state = {
   lang: localStorage.getItem(STORAGE_LANG_KEY) || (navigator.language?.startsWith('zh') ? 'zh' : 'en'),
-  view: 'landing', // 'landing' | 'page' | 'wizard' | 'generating' | 'gallery' | 'editor'
+  view: 'landing', // 'landing' | 'page' | 'page3' | 'wizard' | 'generating' | 'gallery' | 'editor'
   activePageSlug: null,
+  activeL3Slug: null,
   // Level 2 interactive states
   l2BrandKitId: 'insp-1',
   l2IdeasFilter: 'all',
@@ -84,6 +86,7 @@ function setLanguage(lang) {
 
 function openLevel2Page(slug, pushHash = true) {
   state.activePageSlug = slug;
+  state.activeL3Slug = null;
   state.view = 'page';
   if (pushHash) {
     window.location.hash = `#/page/${slug}`;
@@ -92,9 +95,21 @@ function openLevel2Page(slug, pushHash = true) {
   render();
 }
 
+function openLevel3Page(l2Slug, l3Slug, pushHash = true) {
+  state.activePageSlug = l2Slug;
+  state.activeL3Slug = l3Slug;
+  state.view = 'page3';
+  if (pushHash) {
+    window.location.hash = `#/page/${l2Slug}/${l3Slug}`;
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
 function goHome(pushHash = true) {
   state.view = 'landing';
   state.activePageSlug = null;
+  state.activeL3Slug = null;
   if (pushHash && window.location.hash.startsWith('#/page/')) {
     history.pushState('', document.title, window.location.pathname + window.location.search);
   }
@@ -103,10 +118,15 @@ function goHome(pushHash = true) {
 }
 
 function syncFromHash() {
+  const matchL3 = window.location.hash.match(/^#\/page\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
+  if (matchL3) {
+    openLevel3Page(matchL3[1], matchL3[2], false);
+    return;
+  }
   const match = window.location.hash.match(/^#\/page\/([a-z0-9-]+)$/);
   if (match) {
     openLevel2Page(match[1], false);
-  } else if (state.view === 'page') {
+  } else if (state.view === 'page' || state.view === 'page3') {
     goHome(false);
   }
 }
@@ -947,6 +967,7 @@ function render() {
 
   if (state.view === 'landing') mainHTML = renderLanding();
   else if (state.view === 'page') mainHTML = renderLevel2Page(state.activePageSlug, state, t()) + renderFooter();
+  else if (state.view === 'page3') mainHTML = renderLevel3Page(state.activePageSlug, state.activeL3Slug, state, t()) + renderFooter();
   else if (state.view === 'wizard') mainHTML = renderWizard();
   else if (state.view === 'generating') mainHTML = renderGenerating();
   else if (state.view === 'gallery') mainHTML = renderGallery();
@@ -992,6 +1013,18 @@ function bindEvents() {
     link.addEventListener('click', (e) => {
       e.preventDefault();
       openLevel2Page(link.dataset.page, true);
+    });
+  });
+
+  document.querySelectorAll('[data-l3-page]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const raw = link.dataset.l3Page || '';
+      const parts = raw.split('/');
+      if (parts.length === 2 && parts[0] && parts[1]) {
+        openLevel3Page(parts[0], parts[1], true);
+      }
     });
   });
 
@@ -1215,7 +1248,7 @@ function bindEvents() {
 
   document.querySelectorAll('[data-open-insp-bk]').forEach((el) => {
     el.addEventListener('click', () => {
-      const found = INSPIRATION_LOGOS.find((l) => l.id === el.dataset.openInspBk);
+      const found = ALL_INSPIRATION_LOGOS.find((l) => l.id === el.dataset.openInspBk);
       if (found) openLogoInEditor(found, 'brandkit');
     });
   });

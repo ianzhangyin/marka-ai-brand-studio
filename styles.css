@@ -1723,6 +1723,8 @@ a {
 .l2-breadcrumb {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   font-size: 13px;
   color: var(--ink-muted);
@@ -2060,6 +2062,403 @@ a {
   color: #ffffff;
 }
 
+/* ================= LEVEL 2 -> LEVEL 3 LINKS & ACTIONS ================= */
+.l2-demo-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.l2-l3-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  transition: background 0.16s ease, color 0.16s ease;
+  white-space: nowrap;
+}
+
+.l2-l3-link:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.l2-idea-stage {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.l2-idea-stage:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border-subtle);
+}
+
+.l2-idea-name {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.l2-card-actions {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.l2-card-actions .btn {
+  padding: 10px 12px;
+  font-size: 13px;
+  width: 100%;
+}
+
+/* ================= LEVEL 3 DETAIL PAGES ================= */
+.l3-hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.l3-surface-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.l3-surface-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.l3-surface-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.l3-surface-stage {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.l3-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.l3-meta-list {
+  display: grid;
+  gap: 12px;
+}
+
+.l3-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-alt);
+  font-size: 13px;
+}
+
+.l3-meta-row span {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.l3-meta-row strong {
+  color: var(--ink);
+  font-weight: 700;
+  text-align: right;
+}
+
+.l3-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+}
+
+.l3-swatch-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.l3-swatch-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.l3-swatch-block {
+  display: block;
+  width: 100%;
+  height: 68px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.l3-swatch-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.l3-swatch-info strong {
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.l3-swatch-info code {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-muted);
+}
+
+.l3-ratio-bar {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 20px;
+}
+
+.l3-ratio-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.l3-ratio-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.l3-ratio-legend strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.l3-ratio-legend p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.l3-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.l3-contrast-card {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.l3-contrast-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+
+.l3-contrast-badge.pass-aaa {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.l3-contrast-badge.pass-aa {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.l3-contrast-badge.pass-large {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.l3-type-scale {
+  display: grid;
+  gap: 0;
+}
+
+.l3-type-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.l3-type-row:first-child {
+  padding-top: 4px;
+}
+
+.l3-type-row:last-child {
+  padding-bottom: 4px;
+  border-bottom: none;
+}
+
+.l3-type-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.l3-type-meta strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.l3-type-meta span {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--ink-muted);
+}
+
+.l3-type-sample {
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.l3-playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.l3-symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 12px;
+}
+
+.l3-symbol-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.l3-symbol-card span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.l3-sibling-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.l3-sibling-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.l3-sibling-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.l3-sibling-thumb {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.l3-sibling-thumb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.l3-sibling-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.l3-sibling-body strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.l3-sibling-body span {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 /* ================= TOAST ================= */
 #toast-container {
   position: fixed;
@@ -2105,8 +2504,16 @@ a {
   .guide-grid,
   .l2-tool-grid,
   .l2-vi-grid,
-  .l2-rating-summary {
+  .l2-rating-summary,
+  .l3-surface-grid,
+  .l3-breakdown-grid,
+  .l3-ratio-legend,
+  .l3-contrast-grid,
+  .l3-playbook-grid {
     grid-template-columns: 1fr;
+  }
+  .l3-sibling-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .bk-span-2 {
     grid-column: span 1;
@@ -2134,7 +2541,13 @@ a {
   .wizard-card {
     padding: 24px;
   }
-  .footer-grid {
+  .footer-grid,
+  .l3-sibling-grid,
+  .l2-card-actions {
     grid-template-columns: 1fr;
+  }
+  .l3-type-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

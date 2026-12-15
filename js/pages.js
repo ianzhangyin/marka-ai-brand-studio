@@ -890,7 +890,7 @@ export function renderLevel2Page(slug, state, tr) {
         <section class="l2-hero">
           <div class="container">
             ${renderBreadcrumb(catCompany, isZh ? '品牌故事' : 'About Us', isZh)}
-            <span class="eyebrow">${isZh ? '关于 MIKO LABS LIMITED · MARKA 印刻' : 'ABOUT MIKO LABS LIMITED · MARKA'}</span>
+            <span class="eyebrow">${isZh ? '关于 MARKA 印刻' : 'ABOUT MARKA'}</span>
             <h1 class="l2-title">${isZh ? '让每一位创业者，都能轻松拥有世界级的品牌设计' : 'Making world-class brand design accessible to every founder'}</h1>
             <p class="l2-subtitle">${isZh ? '我们相信好设计不该只是大公司的特权。Marka 印刻由 MIKO LABS LIMITED 运营，将设计美学规则与 AI 实时生成能力结合，助力全球与出海团队从第一天起就以专业姿态亮相。' : 'Great design shouldn’t require a \$20,000 agency retainer. Operated by MIKO LABS LIMITED, Marka combines timeless typographic craft with AI so founders everywhere can launch with confidence.'}</p>
           </div>

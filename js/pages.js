@@ -6,6 +6,7 @@ import {
   isColorDark,
 } from './logoEngine.js';
 import { renderBrandKitHTML } from './brandKit.js';
+import { COMPANY_LOCATION, renderLocationMapSection } from './locationMap.js';
 
 export const EXTRA_INSPIRATION_LOGOS = [
   {
@@ -889,9 +890,9 @@ export function renderLevel2Page(slug, state, tr) {
         <section class="l2-hero">
           <div class="container">
             ${renderBreadcrumb(catCompany, isZh ? '品牌故事' : 'About Us', isZh)}
-            <span class="eyebrow">${isZh ? '关于 MARKA 印刻' : 'ABOUT MARKA'}</span>
+            <span class="eyebrow">${isZh ? '关于 MIKO LABS LIMITED · MARKA 印刻' : 'ABOUT MIKO LABS LIMITED · MARKA'}</span>
             <h1 class="l2-title">${isZh ? '让每一位创业者，都能轻松拥有世界级的品牌设计' : 'Making world-class brand design accessible to every founder'}</h1>
-            <p class="l2-subtitle">${isZh ? '我们相信好设计不该只是大公司的特权。Marka 印刻将设计美学规则与 AI 实时生成能力结合，助力全球与出海团队从第一天起就以专业姿态亮相。' : 'Great design shouldn’t require a \$20,000 agency retainer. Marka combines timeless typographic craft with AI so founders everywhere can launch with confidence.'}</p>
+            <p class="l2-subtitle">${isZh ? '我们相信好设计不该只是大公司的特权。Marka 印刻由 MIKO LABS LIMITED 运营，将设计美学规则与 AI 实时生成能力结合，助力全球与出海团队从第一天起就以专业姿态亮相。' : 'Great design shouldn’t require a \$20,000 agency retainer. Operated by MIKO LABS LIMITED, Marka combines timeless typographic craft with AI so founders everywhere can launch with confidence.'}</p>
           </div>
         </section>
 
@@ -928,6 +929,7 @@ export function renderLevel2Page(slug, state, tr) {
             </div>
           </div>
         </section>
+        ${renderLocationMapSection({ lang: state.lang, mapType: state.mapType, zoom: state.mapZoom, altBg: true })}
         ${renderBottomPageCta(tr)}
       `;
     }
@@ -1181,13 +1183,18 @@ export function renderLevel2Page(slug, state, tr) {
                 </div>
                 <div class="step-card">
                   <div class="step-num">⌘</div>
-                  <h3>${isZh ? '全球设计中心' : 'Design Hubs'}</h3>
-                  <p>${isZh ? '香港 · 新界荃湾<br/>上海 · 静安设计创新中心' : 'Hong Kong · Tsuen Wan, New Territories<br/>Shanghai · Jing’an Design Hub'}</p>
+                  <h3>${isZh ? '公司地址' : 'Company Address'}</h3>
+                  <p>
+                    <strong>${COMPANY_LOCATION.companyName}</strong><br/>
+                    ${COMPANY_LOCATION.addressEn}
+                    ${isZh ? `<br/><span style="font-size:13px; color:var(--ink-muted);">${COMPANY_LOCATION.addressZh}</span>` : ''}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </section>
+        ${renderLocationMapSection({ lang: state.lang, mapType: state.mapType, zoom: state.mapZoom, altBg: true })}
       `;
     }
 

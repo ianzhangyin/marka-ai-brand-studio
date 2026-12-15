@@ -13,6 +13,12 @@ import {
 import { renderBrandKitHTML } from './brandKit.js';
 import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js';
 import { renderLevel3Page } from './level3Pages.js';
+import {
+  COMPANY_LOCATION,
+  buildGoogleMapEmbedUrl,
+  renderLocationMapSection,
+  renderFooterMapBar,
+} from './locationMap.js';
 
 const STORAGE_LANG_KEY = 'marka_lang';
 
@@ -21,6 +27,8 @@ const state = {
   view: 'landing', // 'landing' | 'page' | 'page3' | 'wizard' | 'generating' | 'gallery' | 'editor'
   activePageSlug: null,
   activeL3Slug: null,
+  mapType: 'roadmap', // 'roadmap' | 'satellite'
+  mapZoom: 16,
   // Level 2 interactive states
   l2BrandKitId: 'insp-1',
   l2IdeasFilter: 'all',
@@ -494,6 +502,9 @@ function renderLanding() {
       </div>
     </section>
 
+    <!-- COMPANY LOCATION & GOOGLE MAPS -->
+    ${renderLocationMapSection({ lang: state.lang, mapType: state.mapType, zoom: state.mapZoom, altBg: false })}
+
     <!-- BOTTOM CTA -->
     <section class="cta-banner">
       <div class="container">
@@ -507,11 +518,11 @@ function renderLanding() {
     </section>
 
     <!-- FOOTER -->
-    ${renderFooter()}
+    ${renderFooter({ includeMap: false })}
   `;
 }
 
-function renderFooter() {
+function renderFooter({ includeMap = false } = {}) {
   const tr = t();
   return `
     <footer class="footer">
@@ -524,6 +535,11 @@ function renderFooter() {
             </div>
             <p style="font-size:14px; color:#94a3b8; margin:0; max-width:300px;">${tr.footer.desc}</p>
             <p class="footer-operator">${tr.footer.operatedBy}</p>
+            <p class="footer-address">${tr.footer.address}</p>
+            <div class="footer-address-links">
+              <a href="${COMPANY_LOCATION.googleMapsUrl}" target="_blank" rel="noopener noreferrer">${tr.footer.mapLink}</a>
+              <button type="button" data-copy-address>${state.lang === 'zh' ? '复制地址' : 'Copy Address'}</button>
+            </div>
           </div>
           <div>
             <h4>${tr.footer.products}</h4>
@@ -544,6 +560,7 @@ function renderFooter() {
               .join('')}</ul>
           </div>
         </div>
+        ${includeMap ? renderFooterMapBar({ lang: state.lang, mapType: state.mapType, zoom: state.mapZoom }) : ''}
         <div class="footer-bottom">
           <span>${tr.footer.copyright}</span>
           <span>EN / 中文 · Bilingual AI Brand Studio</span>
@@ -967,9 +984,12 @@ function render() {
   let mainHTML = '';
 
   if (state.view === 'landing') mainHTML = renderLanding();
-  else if (state.view === 'page') mainHTML = renderLevel2Page(state.activePageSlug, state, t()) + renderFooter();
-  else if (state.view === 'page3') mainHTML = renderLevel3Page(state.activePageSlug, state.activeL3Slug, state, t()) + renderFooter();
-  else if (state.view === 'wizard') mainHTML = renderWizard();
+  else if (state.view === 'page') {
+    const hasDedicatedMap = ['about', 'contact'].includes(state.activePageSlug);
+    mainHTML = renderLevel2Page(state.activePageSlug, state, t()) + renderFooter({ includeMap: !hasDedicatedMap });
+  } else if (state.view === 'page3') {
+    mainHTML = renderLevel3Page(state.activePageSlug, state.activeL3Slug, state, t()) + renderFooter({ includeMap: true });
+  } else if (state.view === 'wizard') mainHTML = renderWizard();
   else if (state.view === 'generating') mainHTML = renderGenerating();
   else if (state.view === 'gallery') mainHTML = renderGallery();
   else if (state.view === 'editor') mainHTML = renderEditor();
@@ -1603,6 +1623,46 @@ function bindEvents() {
         navigator.clipboard.writeText(hex).catch(() => {});
       }
       showToast(`${t().editor.toastCopied} ${hex}`);
+    });
+  });
+
+  // Copy company address
+  document.querySelectorAll('[data-copy-address]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(COMPANY_LOCATION.addressEn).catch(() => {});
+      }
+      showToast(t().footer.copiedAddress);
+    });
+  });
+
+  // Google Maps interactive mode & zoom controls
+  const syncGoogleMapsIframes = () => {
+    const nextSrc = buildGoogleMapEmbedUrl({
+      lang: state.lang,
+      mapType: state.mapType,
+      zoom: state.mapZoom,
+    });
+    document.querySelectorAll('[data-google-map-iframe]').forEach((iframe) => {
+      iframe.src = nextSrc;
+    });
+    document.querySelectorAll('[data-map-type]').forEach((el) => {
+      el.classList.toggle('active', el.dataset.mapType === state.mapType);
+    });
+  };
+
+  document.querySelectorAll('[data-map-type]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.mapType = btn.dataset.mapType === 'satellite' ? 'satellite' : 'roadmap';
+      syncGoogleMapsIframes();
+    });
+  });
+
+  document.querySelectorAll('[data-map-zoom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = btn.dataset.mapZoom === 'in' ? 1 : -1;
+      state.mapZoom = Math.min(19, Math.max(13, state.mapZoom + delta));
+      syncGoogleMapsIframes();
     });
   });
 }

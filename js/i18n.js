@@ -198,6 +198,9 @@ export const TRANSLATIONS = {
         { slug: 'contact', label: 'Contact' },
       ],
       operatedBy: 'Operated by MIKO LABS LIMITED',
+      address: '807A, 8/F, TWO HARBOURFRONT, 22 TAK FUNG STREET, HUNG HOM, HONG KONG',
+      mapLink: 'View on Google Maps ↗',
+      copiedAddress: 'Company address copied!',
       copyright: '© 2026 MIKO LABS LIMITED. All rights reserved.',
     },
     wizard: {
@@ -540,6 +543,9 @@ export const TRANSLATIONS = {
         { slug: 'contact', label: '联系我们' },
       ],
       operatedBy: '运营公司：MIKO LABS LIMITED',
+      address: '807A, 8/F, TWO HARBOURFRONT, 22 TAK FUNG STREET, HUNG HOM, HONG KONG',
+      mapLink: '在 Google 地图查看 ↗',
+      copiedAddress: '已复制公司地址！',
       copyright: '© 2026 MIKO LABS LIMITED 版权所有。',
     },
     wizard: {

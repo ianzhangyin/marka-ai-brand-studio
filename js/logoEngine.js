@@ -1,4 +1,4 @@
-import { BRAND_ICONS, getIconById } from './icons.js';
+import { BRAND_ICONS, getIconById } from './icons.js?v=20261215';
 
 export const LOGO_FONTS = [
   {

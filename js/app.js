@@ -1,5 +1,5 @@
-import { TRANSLATIONS } from './i18n.js';
-import { BRAND_ICONS } from './icons.js';
+import { TRANSLATIONS } from './i18n.js?v=20261215';
+import { BRAND_ICONS } from './icons.js?v=20261215';
 import {
   LOGO_FONTS,
   LAYOUT_TYPES,
@@ -9,16 +9,16 @@ import {
   downloadLogoSVG,
   downloadLogoPNG,
   isColorDark,
-} from './logoEngine.js';
-import { renderBrandKitHTML } from './brandKit.js';
-import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js';
-import { renderLevel3Page } from './level3Pages.js';
+} from './logoEngine.js?v=20261215';
+import { renderBrandKitHTML } from './brandKit.js?v=20261215';
+import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215';
+import { renderLevel3Page } from './level3Pages.js?v=20261215';
 import {
   COMPANY_LOCATION,
   buildGoogleMapEmbedUrl,
   renderLocationMapSection,
   renderFooterMapBar,
-} from './locationMap.js';
+} from './locationMap.js?v=20261215';
 
 const STORAGE_LANG_KEY = 'marka_lang';
 

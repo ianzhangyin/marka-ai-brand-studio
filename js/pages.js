@@ -4,9 +4,9 @@ import {
   LAYOUT_TYPES,
   renderLogoSVG,
   isColorDark,
-} from './logoEngine.js';
-import { renderBrandKitHTML } from './brandKit.js';
-import { COMPANY_LOCATION, renderLocationMapSection } from './locationMap.js';
+} from './logoEngine.js?v=20261215';
+import { renderBrandKitHTML } from './brandKit.js?v=20261215';
+import { COMPANY_LOCATION, renderLocationMapSection } from './locationMap.js?v=20261215';
 
 export const EXTRA_INSPIRATION_LOGOS = [
   {

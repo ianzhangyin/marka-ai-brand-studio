@@ -1,4 +1,4 @@
-import { renderLogoSVG, isColorDark, getFontById } from './logoEngine.js';
+import { renderLogoSVG, isColorDark, getFontById } from './logoEngine.js?v=20261215';
 
 /**
  * Renders the full live Brand Kit showcase HTML dynamically populated

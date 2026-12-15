@@ -5,10 +5,10 @@ import {
   renderLogoSVG,
   isColorDark,
   getFontById,
-} from './logoEngine.js';
-import { BRAND_ICONS, getIconById } from './icons.js';
-import { renderBrandKitHTML } from './brandKit.js';
-import { ALL_INSPIRATION_LOGOS } from './pages.js';
+} from './logoEngine.js?v=20261215';
+import { BRAND_ICONS, getIconById } from './icons.js?v=20261215';
+import { renderBrandKitHTML } from './brandKit.js?v=20261215';
+import { ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215';
 
 /* ==================== COLOR & CONTRAST UTILITIES ==================== */
 

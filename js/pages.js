@@ -60,23 +60,6 @@ export const EXTRA_INSPIRATION_LOGOS = [
     symbolSize: 60,
   },
   {
-    id: 'insp-12',
-    industry: 'realestate',
-    companyName: '筑境空间',
-    slogan: 'MODERN ARCHITECTURE',
-    layout: 'monogram',
-    iconId: 'cube',
-    showSymbol: true,
-    primaryColor: '#18181B',
-    accentColor: '#A1A1AA',
-    bgColor: '#FFFFFF',
-    fontId: 'jakarta',
-    fontSize: 34,
-    letterSpacing: 4,
-    uppercase: false,
-    symbolSize: 64,
-  },
-  {
     id: 'insp-13',
     industry: 'tech',
     companyName: 'VoltFlow',
@@ -277,7 +260,7 @@ export function renderLevel2Page(slug, state, tr) {
     /* ---------- 1. LOGO MAKER ---------- */
     case 'logo-maker': {
       const sampleBase = isZh
-        ? { ...INSPIRATION_LOGOS[4], companyName: '星云科技', slogan: 'AI BRAND ENGINE' }
+        ? { ...INSPIRATION_LOGOS[4], companyName: '筑境空间', slogan: 'AI BRAND ENGINE' }
         : { ...INSPIRATION_LOGOS[0], companyName: 'Lumina AI', slogan: 'AI BRAND ENGINE' };
 
       return `
@@ -398,7 +381,7 @@ export function renderLevel2Page(slug, state, tr) {
       const bc = state.l2BizCard;
       const cardLogo = {
         ...INSPIRATION_LOGOS[0],
-        companyName: bc.company || (isZh ? '星云科技' : 'Lumina AI'),
+        companyName: bc.company || (isZh ? '筑境空间' : 'Lumina AI'),
         slogan: bc.slogan || '',
         primaryColor: bc.primary,
         accentColor: bc.accent,
@@ -772,7 +755,7 @@ export function renderLevel2Page(slug, state, tr) {
                       <span class="bk-pill">${f.id}</span>
                     </div>
                     <div class="l2-font-specimen" data-font-sample style="font-family:${f.family}; font-weight:${f.weight};">
-                      ${previewText || (isZh ? '星云科技 Lumina' : 'Lumina Studio')}
+                      ${previewText || (isZh ? '筑境空间 Lumina' : 'Lumina Studio')}
                     </div>
                     <p style="margin:0 0 8px; font-size:14px; color:var(--ink-secondary);">${isZh ? meta.vibeZh : meta.vibeEn}</p>
                     <div style="font-size:12px; color:var(--ink-muted); margin-bottom:16px;">${isZh ? meta.pairZh : meta.pairEn}</div>
@@ -1199,7 +1182,7 @@ export function renderLevel2Page(slug, state, tr) {
                 <div class="step-card">
                   <div class="step-num">⌘</div>
                   <h3>${isZh ? '全球设计中心' : 'Design Hubs'}</h3>
-                  <p>${isZh ? '上海 · 静安设计创新中心<br/>旧金山 · 548 Market St' : 'San Francisco · 548 Market St<br/>Shanghai · Jing’an Design Hub'}</p>
+                  <p>${isZh ? '香港 · 新界荃湾<br/>上海 · 静安设计创新中心' : 'Hong Kong · Tsuen Wan, New Territories<br/>Shanghai · Jing’an Design Hub'}</p>
                 </div>
               </div>
             </div>

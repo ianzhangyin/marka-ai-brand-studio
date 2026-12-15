@@ -150,7 +150,7 @@ function openLogoInEditor(logoObj, tab = 'logo') {
 
 function runLogoGeneration() {
   if (!state.prefs.companyName.trim()) {
-    state.prefs.companyName = state.lang === 'zh' ? '星云科技' : 'Nova Studio';
+    state.prefs.companyName = state.lang === 'zh' ? '筑境空间' : 'Nova Studio';
   }
   state.view = 'generating';
   render();
@@ -380,7 +380,7 @@ function renderLanding() {
           <button class="pill-btn ${state.inspirationFilter === 'all' ? 'active' : ''}" data-insp-filter="all" type="button">
             ${tr.inspiration.all}
           </button>
-          ${['tech', 'food', 'fashion', 'design', 'travel', 'wellness']
+          ${['tech', 'food', 'fashion', 'design', 'realestate', 'travel', 'wellness']
             .map((indId) => {
               const ind = tr.industries.find((i) => i.id === indId);
               return `
@@ -1156,7 +1156,7 @@ function bindEvents() {
   if (fontPrevInput) {
     fontPrevInput.addEventListener('input', (e) => {
       state.l2FontPreviewText = e.target.value;
-      const fallback = state.lang === 'zh' ? '星云科技 Lumina' : 'Lumina Studio';
+      const fallback = state.lang === 'zh' ? '筑境空间 Lumina' : 'Lumina Studio';
       document.querySelectorAll('[data-font-sample]').forEach((el) => {
         el.textContent = state.l2FontPreviewText || fallback;
       });

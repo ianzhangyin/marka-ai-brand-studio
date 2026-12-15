@@ -970,7 +970,7 @@ export function renderLevel3Page(l2Slug, l3Slug, state, tr) {
       ];
 
       const sampleBase = isZh
-        ? { ...INSPIRATION_LOGOS[4], companyName: '星云科技', slogan: 'BRAND COLOR SYSTEM' }
+        ? { ...INSPIRATION_LOGOS[4], companyName: '筑境空间', slogan: 'BRAND COLOR SYSTEM' }
         : { ...INSPIRATION_LOGOS[0], companyName: 'Lumina Studio', slogan: 'BRAND COLOR SYSTEM' };
       const previewLogo = {
         ...sampleBase,
@@ -1125,7 +1125,7 @@ export function renderLevel3Page(l2Slug, l3Slug, state, tr) {
           size: 44,
           weight: font.weight,
           tracking: '0.02em',
-          sample: isZh ? '星云科技 · Lumina' : 'Lumina Studio · 印刻',
+          sample: isZh ? '筑境空间 · Lumina' : 'Lumina Studio · 印刻',
         },
         {
           role: isZh ? '主标题 · H1' : 'Heading H1',
@@ -1166,7 +1166,7 @@ export function renderLevel3Page(l2Slug, l3Slug, state, tr) {
       const sampleLogos = [
         {
           ...INSPIRATION_LOGOS[0],
-          companyName: isZh ? '星云科技' : 'Lumina AI',
+          companyName: isZh ? '云途探索' : 'Lumina AI',
           slogan: 'INTELLIGENT DESIGN',
           fontId: font.id,
           layout: 'icon-top',
@@ -1522,7 +1522,7 @@ export function renderLevel3Page(l2Slug, l3Slug, state, tr) {
       const samplePrimary = isZh
         ? {
             ...INSPIRATION_LOGOS[4],
-            companyName: '星云科技',
+            companyName: '筑境空间',
             slogan: 'AI BRAND ENGINE',
             layout: lay,
             showSymbol: lay !== 'wordmark',

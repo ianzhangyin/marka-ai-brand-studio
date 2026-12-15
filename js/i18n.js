@@ -360,7 +360,7 @@ export const TRANSLATIONS = {
       placeholder: '输入您的公司或品牌名称...',
       cta: '开始制作 Logo',
       tryExamples: '试试示例品牌：',
-      examples: ['星云科技', '青禾茶室', 'Lumina AI', '山野咖啡'],
+      examples: ['筑境空间', '青禾茶室', 'Lumina AI', '山野咖啡'],
       trustRating: 'Trustpilot 4.8 / 5 高分好评',
       trustCount: '深受全球 2,000 万+ 创业者与品牌主信赖',
       featuredIn: '媒体报道与推荐',
@@ -473,7 +473,7 @@ export const TRANSLATIONS = {
         {
           quote: '“从确定公司名字到做出路演 PPT 标志、商务名片和官网首屏，全程不到 20 分钟，质感完全不输专业设计工作室！”',
           author: '陈思琪',
-          role: '创始人 · 星云科技',
+          role: '创始人 · 筑境空间',
         },
         {
           quote: '“品牌套件帮我们省下了数万元的初期设计费，微信公众号头图、小红书头像和杯套视觉全都能一键统一。”',
@@ -557,7 +557,7 @@ export const TRANSLATIONS = {
       step4Title: '确认品牌名称与口号',
       step4Sub: '随时可以在后续编辑器中自由修改文字内容。',
       companyLabel: '品牌 / 公司名称',
-      companyPlaceholder: '例如：星云科技',
+      companyPlaceholder: '例如：筑境空间',
       sloganLabel: '品牌口号 / Slogan（选填）',
       sloganPlaceholder: '例如：智启未来，设计无限',
       sloganSuggestions: 'AI 灵感口号推荐：',

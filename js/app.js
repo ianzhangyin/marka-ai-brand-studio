@@ -523,6 +523,7 @@ function renderFooter() {
               <span>${tr.brandName}</span>
             </div>
             <p style="font-size:14px; color:#94a3b8; margin:0; max-width:300px;">${tr.footer.desc}</p>
+            <p class="footer-operator">${tr.footer.operatedBy}</p>
           </div>
           <div>
             <h4>${tr.footer.products}</h4>

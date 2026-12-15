@@ -12,7 +12,7 @@ export const TRANSLATIONS = {
       backHome: 'Back to Home',
     },
     hero: {
-      badge: 'AI-Powered Logo & Brand Identity Platform',
+      badge: 'MIKO LABS LIMITED · AI-Powered Logo & Brand Identity Platform',
       title: 'Design a logo and build a brand you love',
       subtitle: 'Use Marka’s AI-powered platform to design a custom logo, generate 300+ matching Brand Kit templates, and launch your business in minutes.',
       placeholder: 'Enter your company name...',
@@ -197,7 +197,8 @@ export const TRANSLATIONS = {
         { slug: 'reviews', label: 'Reviews' },
         { slug: 'contact', label: 'Contact' },
       ],
-      copyright: '© 2026 Marka Studio. All rights reserved.',
+      operatedBy: 'Operated by MIKO LABS LIMITED',
+      copyright: '© 2026 MIKO LABS LIMITED. All rights reserved.',
     },
     wizard: {
       stepOf: 'Step {current} of {total}',
@@ -353,7 +354,7 @@ export const TRANSLATIONS = {
       backHome: '返回首页',
     },
     hero: {
-      badge: 'AI 驱动的 Logo 设计与品牌视觉平台',
+      badge: 'MIKO LABS LIMITED · AI 驱动的 Logo 设计与品牌视觉平台',
       title: '用 AI 设计专属 Logo，打造令人热爱的品牌形象',
       subtitle: '借助 Marka 印刻的 AI 设计引擎，几分钟内生成专业 Logo 与 300+ 配套品牌视觉模板，让你的品牌从第一天就脱颖而出。',
       placeholder: '输入您的公司或品牌名称...',
@@ -538,7 +539,8 @@ export const TRANSLATIONS = {
         { slug: 'reviews', label: '用户评价' },
         { slug: 'contact', label: '联系我们' },
       ],
-      copyright: '© 2026 Marka 印刻工作室 版权所有。',
+      operatedBy: '运营公司：MIKO LABS LIMITED',
+      copyright: '© 2026 MIKO LABS LIMITED 版权所有。',
     },
     wizard: {
       stepOf: '第 {current} 步 / 共 {total} 步',

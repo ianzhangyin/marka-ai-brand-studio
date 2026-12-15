@@ -11,8 +11,8 @@ import {
   isColorDark,
 } from './logoEngine.js?v=20261215';
 import { renderBrandKitHTML } from './brandKit.js?v=20261215';
-import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215';
-import { renderLevel3Page } from './level3Pages.js?v=20261215';
+import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215b';
+import { renderLevel3Page } from './level3Pages.js?v=20261215b';
 import {
   COMPANY_LOCATION,
   buildGoogleMapEmbedUrl,
@@ -1228,7 +1228,7 @@ function bindEvents() {
       const defaultBtnText = isZh ? '提交留言 →' : 'Send Message →';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = isZh ? '正在发送至 support@mikolabs.net ...' : 'Sending to support@mikolabs.net ...';
+        submitBtn.textContent = isZh ? '正在发送留言...' : 'Sending message...';
       }
       if (statusEl) {
         statusEl.className = 'contact-form-status';
@@ -1245,9 +1245,13 @@ function bindEvents() {
       ].join('\n');
       const mailtoHref = `mailto:${COMPANY_LOCATION.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
         const res = await fetch(COMPANY_LOCATION.formSubmitEndpoint, {
           method: 'POST',
+          signal: controller.signal,
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
@@ -1275,29 +1279,30 @@ function bindEvents() {
 
         showToast(
           isZh
-            ? `留言已发送至 ${COMPANY_LOCATION.supportEmail}！我们将在 24 小时内回复您。`
-            : `Message sent to ${COMPANY_LOCATION.supportEmail}! We will reply within 24 hours.`
+            ? '留言已发送！我们的双语支持团队将在 24 小时内回复您。'
+            : 'Message sent! Our bilingual support team will reply within 24 hours.'
         );
         if (statusEl) {
           statusEl.className = 'contact-form-status show success';
           statusEl.innerHTML = isZh
-            ? `✓ 留言已成功发送至 <strong>${COMPANY_LOCATION.supportEmail}</strong>，我们的双语支持团队将在 24 小时内通过邮件回复您。`
-            : `✓ Your message has been sent to <strong>${COMPANY_LOCATION.supportEmail}</strong>. Our bilingual team will reply within 24 hours.`;
+            ? '✓ 留言已成功发送，我们的双语支持团队将在 24 小时内通过邮件回复您。'
+            : '✓ Your message has been sent. Our bilingual support team will reply within 24 hours.';
         }
         contactForm.reset();
       } catch (_err) {
         showToast(
           isZh
-            ? `网络发送受限，请点击下方链接直接通过邮件发送至 ${COMPANY_LOCATION.supportEmail}`
-            : `Network blocked direct delivery — please use the email button below to send to ${COMPANY_LOCATION.supportEmail}.`
+            ? '当前无法直连留言服务，请点击下方链接通过邮箱发送。'
+            : 'Direct delivery is temporarily unavailable. Please use the email link below.'
         );
         if (statusEl) {
           statusEl.className = 'contact-form-status show fallback';
           statusEl.innerHTML = isZh
-            ? `当前网络环境无法直连表单服务，您可以 <a href="${mailtoHref}">点击此处一键打开邮箱客户端发送至 ${COMPANY_LOCATION.supportEmail}</a>（留言内容已自动填充）。`
-            : `Direct submission was blocked by your network. <a href="${mailtoHref}">Click here to send your pre-filled message to ${COMPANY_LOCATION.supportEmail}</a> via your mail app.`;
+            ? `当前网络环境暂时无法直连表单服务，您可以 <a href="${mailtoHref}">点击此处一键打开邮箱客户端发送留言</a>（留言内容已自动填充）。`
+            : `Direct submission is temporarily unavailable. <a href="${mailtoHref}">Click here to send your pre-filled message via your mail app</a>.`;
         }
       } finally {
+        clearTimeout(timeoutId);
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = defaultBtnText;

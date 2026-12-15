@@ -1142,7 +1142,7 @@ export function renderLevel2Page(slug, state, tr) {
             <div class="l2-tool-grid">
               <div class="l2-tool-panel">
                 <h3 style="margin:0 0 18px;">${isZh ? '发送在线留言' : 'Send us a message'}</h3>
-                <form id="l2-contact-form" action="https://formsubmit.co/${COMPANY_LOCATION.supportEmail}" method="POST">
+                <form id="l2-contact-form" method="POST">
                   <input type="text" name="_honey" id="contact-honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
                   <div class="form-group">
                     <label for="contact-name">${isZh ? '您的姓名' : 'Your Name'}</label>

@@ -537,6 +537,7 @@ function renderFooter({ includeMap = false } = {}) {
             <p class="footer-operator">${tr.footer.operatedBy}</p>
             <p class="footer-address">${tr.footer.address}</p>
             <div class="footer-address-links">
+              <a href="mailto:${COMPANY_LOCATION.supportEmail}">${COMPANY_LOCATION.supportEmail}</a>
               <a href="${COMPANY_LOCATION.googleMapsUrl}" target="_blank" rel="noopener noreferrer">${tr.footer.mapLink}</a>
               <button type="button" data-copy-address>${state.lang === 'zh' ? '复制地址' : 'Copy Address'}</button>
             </div>
@@ -1208,17 +1209,100 @@ function bindEvents() {
     });
   });
 
-  // Level 2 Contact form
+  // Level 2 Contact form -> deliver directly to support@mikolabs.net
   const contactForm = document.getElementById('l2-contact-form');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      showToast(
-        state.lang === 'zh'
-          ? '留言已提交！我们的双语客服将在 24 小时内通过邮件联系您。'
-          : 'Message sent! Our bilingual support team will reply within 24 hours.'
-      );
-      contactForm.reset();
+      const isZh = state.lang === 'zh';
+      const name = document.getElementById('contact-name')?.value.trim() || '';
+      const email = document.getElementById('contact-email')?.value.trim() || '';
+      const topic = document.getElementById('contact-topic')?.value.trim() || '';
+      const message = document.getElementById('contact-msg')?.value.trim() || '';
+      const honey = document.getElementById('contact-honey')?.value.trim() || '';
+      const submitBtn = document.getElementById('contact-submit-btn');
+      const statusEl = document.getElementById('contact-form-status');
+
+      if (!name || !email || !message) return;
+
+      const defaultBtnText = isZh ? '提交留言 →' : 'Send Message →';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isZh ? '正在发送至 support@mikolabs.net ...' : 'Sending to support@mikolabs.net ...';
+      }
+      if (statusEl) {
+        statusEl.className = 'contact-form-status';
+        statusEl.innerHTML = '';
+      }
+
+      const subject = `[MIKO LABS / Marka] ${topic} - ${name}`;
+      const mailtoBody = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Topic: ${topic}`,
+        '',
+        message,
+      ].join('\n');
+      const mailtoHref = `mailto:${COMPANY_LOCATION.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+
+      try {
+        const res = await fetch(COMPANY_LOCATION.formSubmitEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            topic,
+            message,
+            _replyto: email,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honey,
+            source: window.location.href,
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        const accepted = res.ok && (data.success === 'true' || data.success === true);
+
+        if (!accepted) {
+          throw new Error(data.message || 'Delivery failed');
+        }
+
+        showToast(
+          isZh
+            ? `留言已发送至 ${COMPANY_LOCATION.supportEmail}！我们将在 24 小时内回复您。`
+            : `Message sent to ${COMPANY_LOCATION.supportEmail}! We will reply within 24 hours.`
+        );
+        if (statusEl) {
+          statusEl.className = 'contact-form-status show success';
+          statusEl.innerHTML = isZh
+            ? `✓ 留言已成功发送至 <strong>${COMPANY_LOCATION.supportEmail}</strong>，我们的双语支持团队将在 24 小时内通过邮件回复您。`
+            : `✓ Your message has been sent to <strong>${COMPANY_LOCATION.supportEmail}</strong>. Our bilingual team will reply within 24 hours.`;
+        }
+        contactForm.reset();
+      } catch (_err) {
+        showToast(
+          isZh
+            ? `网络发送受限，请点击下方链接直接通过邮件发送至 ${COMPANY_LOCATION.supportEmail}`
+            : `Network blocked direct delivery — please use the email button below to send to ${COMPANY_LOCATION.supportEmail}.`
+        );
+        if (statusEl) {
+          statusEl.className = 'contact-form-status show fallback';
+          statusEl.innerHTML = isZh
+            ? `当前网络环境无法直连表单服务，您可以 <a href="${mailtoHref}">点击此处一键打开邮箱客户端发送至 ${COMPANY_LOCATION.supportEmail}</a>（留言内容已自动填充）。`
+            : `Direct submission was blocked by your network. <a href="${mailtoHref}">Click here to send your pre-filled message to ${COMPANY_LOCATION.supportEmail}</a> via your mail app.`;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultBtnText;
+        }
+      }
     });
   }
 

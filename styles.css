@@ -2538,6 +2538,54 @@ a {
   color: var(--ink-secondary);
 }
 
+.location-email-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.location-email-row a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.location-email-row a:hover {
+  text-decoration: underline;
+}
+
+.contact-form-status {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 12px;
+  display: none;
+}
+
+.contact-form-status.show {
+  display: block;
+  padding: 12px 14px;
+}
+
+.contact-form-status.success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.contact-form-status.fallback {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+.contact-form-status a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .location-actions {
   display: flex;
   flex-wrap: wrap;

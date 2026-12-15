@@ -1142,18 +1142,19 @@ export function renderLevel2Page(slug, state, tr) {
             <div class="l2-tool-grid">
               <div class="l2-tool-panel">
                 <h3 style="margin:0 0 18px;">${isZh ? '发送在线留言' : 'Send us a message'}</h3>
-                <form id="l2-contact-form">
+                <form id="l2-contact-form" action="https://formsubmit.co/${COMPANY_LOCATION.supportEmail}" method="POST">
+                  <input type="text" name="_honey" id="contact-honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
                   <div class="form-group">
-                    <label>${isZh ? '您的姓名' : 'Your Name'}</label>
-                    <input class="text-input" id="contact-name" required placeholder="${isZh ? '例如：林致远' : 'e.g. Alex Lin'}" />
+                    <label for="contact-name">${isZh ? '您的姓名' : 'Your Name'}</label>
+                    <input class="text-input" id="contact-name" name="name" required placeholder="${isZh ? '例如：林致远' : 'e.g. Alex Lin'}" />
                   </div>
                   <div class="form-group">
-                    <label>${isZh ? '电子邮箱' : 'Email Address'}</label>
-                    <input class="text-input" id="contact-email" type="email" required placeholder="you@company.com" />
+                    <label for="contact-email">${isZh ? '电子邮箱' : 'Email Address'}</label>
+                    <input class="text-input" id="contact-email" name="email" type="email" required placeholder="you@company.com" />
                   </div>
                   <div class="form-group">
-                    <label>${isZh ? '咨询主题' : 'Topic'}</label>
-                    <select class="text-input" id="contact-topic">
+                    <label for="contact-topic">${isZh ? '咨询主题' : 'Topic'}</label>
+                    <select class="text-input" id="contact-topic" name="topic">
                       <option>${isZh ? 'Logo 版权与下载咨询' : 'Logo Licensing & Downloads'}</option>
                       <option>${isZh ? '品牌套件订阅服务' : 'Brand Kit Subscription'}</option>
                       <option>${isZh ? '企业定制与商务合作' : 'Enterprise & Partnerships'}</option>
@@ -1161,12 +1162,13 @@ export function renderLevel2Page(slug, state, tr) {
                     </select>
                   </div>
                   <div class="form-group">
-                    <label>${isZh ? '详细内容' : 'Message'}</label>
-                    <textarea class="text-input" id="contact-msg" rows="4" required placeholder="${isZh ? '请描述您的问题或需求...' : 'Tell us how we can help...'}"></textarea>
+                    <label for="contact-msg">${isZh ? '详细内容' : 'Message'}</label>
+                    <textarea class="text-input" id="contact-msg" name="message" rows="4" required placeholder="${isZh ? '请描述您的问题或需求...' : 'Tell us how we can help...'}"></textarea>
                   </div>
-                  <button class="btn btn-primary btn-lg" type="submit" style="width:100%;">
+                  <button class="btn btn-primary btn-lg" id="contact-submit-btn" type="submit" style="width:100%;">
                     ${isZh ? '提交留言 →' : 'Send Message →'}
                   </button>
+                  <div id="contact-form-status" class="contact-form-status" aria-live="polite"></div>
                 </form>
               </div>
 
@@ -1174,7 +1176,9 @@ export function renderLevel2Page(slug, state, tr) {
                 <div class="step-card">
                   <div class="step-num">✉</div>
                   <h3>${isZh ? '官方支持邮箱' : 'Direct Email Support'}</h3>
-                  <p>support@markastudio.ai<br/>enterprise@markastudio.ai</p>
+                  <p>
+                    <a href="mailto:${COMPANY_LOCATION.supportEmail}" style="color:var(--primary); font-weight:700;">${COMPANY_LOCATION.supportEmail}</a>
+                  </p>
                 </div>
                 <div class="step-card">
                   <div class="step-num">⏱</div>

@@ -3,6 +3,8 @@
  */
 export const COMPANY_LOCATION = {
   companyName: 'MIKO LABS LIMITED',
+  supportEmail: 'support@mikolabs.net',
+  formSubmitEndpoint: 'https://formsubmit.co/ajax/support@mikolabs.net',
   addressEn: '807A, 8/F, TWO HARBOURFRONT, 22 TAK FUNG STREET, HUNG HOM, HONG KONG',
   addressZh: '香港九龙红磡德丰街 22 号海滨广场二座 8 楼 807A 室',
   mapQuery: 'Two Harbourfront, 22 Tak Fung Street, Hung Hom, Hong Kong',
@@ -58,6 +60,10 @@ export function renderLocationMapSection({ lang = 'en', mapType = 'roadmap', zoo
               </div>
               <div class="location-address-text">${COMPANY_LOCATION.addressEn}</div>
               ${isZh ? `<div class="location-address-zh">${COMPANY_LOCATION.addressZh}</div>` : ''}
+              <div class="location-email-row">
+                <span>✉ ${isZh ? '联系邮箱：' : 'Email: '}</span>
+                <a href="mailto:${COMPANY_LOCATION.supportEmail}">${COMPANY_LOCATION.supportEmail}</a>
+              </div>
             </div>
 
             <div class="location-actions">
@@ -144,6 +150,7 @@ export function renderFooterMapBar({ lang = 'en', mapType = 'roadmap', zoom = 16
         <div class="footer-location-company">${COMPANY_LOCATION.companyName}</div>
         <div class="footer-location-addr">${COMPANY_LOCATION.addressEn}</div>
         ${isZh ? `<div class="footer-location-addr-zh">${COMPANY_LOCATION.addressZh}</div>` : ''}
+        <div class="footer-location-addr-zh">✉ <a href="mailto:${COMPANY_LOCATION.supportEmail}" style="color:#a5b4fc; font-weight:600;">${COMPANY_LOCATION.supportEmail}</a></div>
         <div class="footer-location-actions">
           <a
             class="footer-map-link"

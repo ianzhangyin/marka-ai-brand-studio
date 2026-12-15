@@ -6,7 +6,7 @@ import {
   isColorDark,
 } from './logoEngine.js?v=20261215';
 import { renderBrandKitHTML } from './brandKit.js?v=20261215';
-import { COMPANY_LOCATION, renderLocationMapSection } from './locationMap.js?v=20261215';
+import { COMPANY_LOCATION, renderLocationMapSection } from './locationMap.js?v=20261215c';
 
 export const EXTRA_INSPIRATION_LOGOS = [
   {

@@ -4,7 +4,8 @@
 export const COMPANY_LOCATION = {
   companyName: 'MIKO LABS LIMITED',
   supportEmail: 'support@mikolabs.net',
-  formSubmitEndpoint: 'https://formsubmit.co/ajax/support@mikolabs.net',
+  web3FormsEndpoint: 'https://api.web3forms.com/submit',
+  web3FormsAccessKey: 'd77b487e-d9ab-425a-875a-52f9ebbe1fd4',
   addressEn: '807A, 8/F, TWO HARBOURFRONT, 22 TAK FUNG STREET, HUNG HOM, HONG KONG',
   addressZh: '香港九龙红磡德丰街 22 号海滨广场二座 8 楼 807A 室',
   mapQuery: 'Two Harbourfront, 22 Tak Fung Street, Hung Hom, Hong Kong',

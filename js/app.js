@@ -11,14 +11,14 @@ import {
   isColorDark,
 } from './logoEngine.js?v=20261215';
 import { renderBrandKitHTML } from './brandKit.js?v=20261215';
-import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215b';
-import { renderLevel3Page } from './level3Pages.js?v=20261215b';
+import { renderLevel2Page, ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215c';
+import { renderLevel3Page } from './level3Pages.js?v=20261215c';
 import {
   COMPANY_LOCATION,
   buildGoogleMapEmbedUrl,
   renderLocationMapSection,
   renderFooterMapBar,
-} from './locationMap.js?v=20261215';
+} from './locationMap.js?v=20261215c';
 
 const STORAGE_LANG_KEY = 'marka_lang';
 
@@ -1224,6 +1224,7 @@ function bindEvents() {
       const statusEl = document.getElementById('contact-form-status');
 
       if (!name || !email || !message) return;
+      if (honey) return;
 
       const defaultBtnText = isZh ? '提交留言 →' : 'Send Message →';
       if (submitBtn) {
@@ -1249,7 +1250,7 @@ function bindEvents() {
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       try {
-        const res = await fetch(COMPANY_LOCATION.formSubmitEndpoint, {
+        const res = await fetch(COMPANY_LOCATION.web3FormsEndpoint, {
           method: 'POST',
           signal: controller.signal,
           headers: {
@@ -1257,21 +1258,20 @@ function bindEvents() {
             Accept: 'application/json',
           },
           body: JSON.stringify({
+            access_key: COMPANY_LOCATION.web3FormsAccessKey,
+            subject,
+            from_name: 'Marka Contact Form',
             name,
             email,
+            replyto: email,
             topic,
             message,
-            _replyto: email,
-            _subject: subject,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: honey,
             source: window.location.href,
           }),
         });
 
         const data = await res.json().catch(() => ({}));
-        const accepted = res.ok && (data.success === 'true' || data.success === true);
+        const accepted = res.ok && data.success === true;
 
         if (!accepted) {
           throw new Error(data.message || 'Delivery failed');

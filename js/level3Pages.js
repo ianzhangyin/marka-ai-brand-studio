@@ -8,7 +8,7 @@ import {
 } from './logoEngine.js?v=20261215';
 import { BRAND_ICONS, getIconById } from './icons.js?v=20261215';
 import { renderBrandKitHTML } from './brandKit.js?v=20261215';
-import { ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215b';
+import { ALL_INSPIRATION_LOGOS } from './pages.js?v=20261215c';
 
 /* ==================== COLOR & CONTRAST UTILITIES ==================== */
 
